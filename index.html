@@ -1,0 +1,850 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Negame Team - Official Website</title>
+    <style>
+        :root {
+            --negame-blue: #007aff;
+            --negame-blue-soft: #5ac8fa;
+            --negame-purple: #5865F2;
+            --negame-pink: #ff6bcb;
+            --negame-gold: #ffd700;
+            --negame-surface: rgba(18, 18, 30, 0.85);
+            --negame-border-subtle: rgba(255, 255, 255, 0.16);
+            --negame-radius-xl: 32px;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            background: radial-gradient(circle at top left, rgba(90, 200, 250, 0.18), transparent 55%),
+                        radial-gradient(circle at bottom right, rgba(255, 105, 180, 0.18), transparent 55%),
+                        url('Official.Negame.Team.website.bakground.photo.(Update 1.50).jpg') center/cover no-repeat fixed;
+            color: #ffffff;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 20px;
+            overflow-x: hidden;
+            position: relative;
+            scroll-behavior: smooth;
+        }
+
+        /* Floating glassy decorations */
+        .floating-decoration {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 0;
+            overflow: hidden;
+        }
+
+        .float-orb {
+            position: absolute;
+            width: 260px;
+            height: 260px;
+            border-radius: 999px;
+            opacity: 0.32;
+            filter: blur(4px);
+            box-shadow: 0 0 120px rgba(0, 0, 0, 0.9);
+            animation: floatSlow 26s ease-in-out infinite;
+            mix-blend-mode: screen;
+        }
+
+        .float-orb.orb-1 {
+            top: 4%;
+            left: 4%;
+            background: radial-gradient(circle at 20% 20%, rgba(0, 122, 255, 0.9), transparent 65%);
+            animation-delay: -4s;
+        }
+
+        .float-orb.orb-2 {
+            bottom: -4%;
+            right: 0%;
+            width: 320px;
+            height: 320px;
+            background: radial-gradient(circle at 70% 40%, rgba(88, 101, 242, 0.95), transparent 70%);
+            opacity: 0.3;
+            animation-delay: -10s;
+        }
+
+        .float-orb.orb-3 {
+            top: 52%;
+            left: 64%;
+            width: 200px;
+            height: 200px;
+            background: radial-gradient(circle at 30% 70%, rgba(255, 105, 180, 0.9), transparent 65%);
+            opacity: 0.28;
+            animation-delay: -18s;
+        }
+
+        .float-orb.orb-4 {
+            top: 20%;
+            right: 18%;
+            width: 180px;
+            height: 180px;
+            background: radial-gradient(circle at 40% 20%, rgba(80, 250, 180, 0.8), transparent 65%);
+            opacity: 0.26;
+            animation-delay: -22s;
+        }
+
+        .float-orb.orb-5 {
+            bottom: 14%;
+            left: 18%;
+            width: 220px;
+            height: 220px;
+            background: radial-gradient(circle at 70% 30%, rgba(255, 214, 10, 0.85), transparent 65%);
+            opacity: 0.23;
+            animation-delay: -30s;
+        }
+
+        .float-line {
+            position: absolute;
+            width: 420px;
+            height: 420px;
+            border-radius: 50%;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            box-shadow: 0 0 50px rgba(0, 0, 0, 0.6);
+            animation: spinSlow 40s linear infinite;
+            opacity: 0.2;
+        }
+
+        .float-line.line-1 {
+            top: -80px;
+            right: 8%;
+        }
+
+        .float-line.line-2 {
+            bottom: -120px;
+            left: -40px;
+            animation-direction: reverse;
+        }
+
+        .float-pill {
+            position: absolute;
+            width: 360px;
+            height: 80px;
+            border-radius: 999px;
+            background: linear-gradient(90deg, rgba(0, 122, 255, 0.2), rgba(255, 105, 180, 0.35));
+            box-shadow: 0 0 60px rgba(0, 0, 0, 0.7);
+            filter: blur(1px);
+            opacity: 0.6;
+            transform-origin: center;
+            animation: driftSide 32s ease-in-out infinite alternate;
+        }
+
+        .float-pill.pill-1 {
+            top: 12%;
+            right: -8%;
+            transform: rotate(18deg);
+            animation-delay: -6s;
+        }
+
+        .float-pill.pill-2 {
+            bottom: 10%;
+            left: -10%;
+            transform: rotate(-24deg);
+            animation-delay: -16s;
+        }
+
+        .float-dot {
+            position: absolute;
+            width: 7px;
+            height: 7px;
+            border-radius: 999px;
+            background: rgba(255, 255, 255, 0.9);
+            box-shadow: 0 0 14px rgba(255, 255, 255, 0.8);
+            animation: twinkle 5s ease-in-out infinite alternate;
+        }
+
+        .float-dot.dot-1 { top: 18%; left: 18%; animation-delay: -1s; }
+        .float-dot.dot-2 { top: 32%; right: 22%; animation-delay: -2.4s; }
+        .float-dot.dot-3 { top: 60%; left: 10%; animation-delay: -3.1s; }
+        .float-dot.dot-4 { bottom: 24%; right: 16%; animation-delay: -4.2s; }
+        .float-dot.dot-5 { bottom: 14%; left: 36%; animation-delay: -5s; }
+        .float-dot.dot-6 { top: 46%; right: 40%; animation-delay: -5.7s; }
+
+        @keyframes floatSlow {
+            0%   { transform: translate3d(0, 0, 0); }
+            25%  { transform: translate3d(24px, -28px, 0); }
+            50%  { transform: translate3d(-18px, -12px, 0); }
+            75%  { transform: translate3d(-28px, 18px, 0); }
+            100% { transform: translate3d(0, 0, 0); }
+        }
+
+        @keyframes spinSlow {
+            from { transform: rotate(0deg); }
+            to   { transform: rotate(360deg); }
+        }
+
+        @keyframes driftSide {
+            0%   { transform: translateX(0) translateY(0) rotate(18deg); }
+            50%  { transform: translateX(40px) translateY(-10px) rotate(22deg); }
+            100% { transform: translateX(-20px) translateY(8px) rotate(15deg); }
+        }
+
+        @keyframes twinkle {
+            0%   { opacity: 0.25; transform: translateY(0); }
+            50%  { opacity: 0.95; transform: translateY(-6px); }
+            100% { opacity: 0.3; transform: translateY(3px); }
+        }
+
+        /* iOS 18 Notification Banner */
+        .announcement {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            background: rgba(30, 30, 40, 0.6);
+            backdrop-filter: blur(30px);
+            -webkit-backdrop-filter: blur(30px);
+            color: #ffffff;
+            padding: 18px 20px;
+            font-size: 1.05rem;
+            font-weight: 600;
+            text-align: center;
+            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.4);
+            border-bottom-left-radius: 24px;
+            border-bottom-right-radius: 24px;
+            z-index: 1000;
+            animation: slideDown 0.7s ease-out;
+        }
+
+        .announcement strong {
+            font-weight: 700;
+            font-size: 1.15rem;
+        }
+
+        .close-btn {
+            position: absolute;
+            right: 18px;
+            top: 50%;
+            transform: translateY(-50%);
+            background: rgba(255, 255, 255, 0.15);
+            border: none;
+            color: #ffffff;
+            font-size: 1.5rem;
+            font-weight: bold;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: background 0.3s ease;
+        }
+
+        .close-btn:hover {
+            background: rgba(255, 255, 255, 0.3);
+        }
+
+        @keyframes slideDown {
+            from { transform: translateY(-100%); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 140px auto 80px;
+            padding: 40px 40px 50px;
+            background: radial-gradient(circle at top, rgba(255, 255, 255, 0.08), transparent 70%),
+                        var(--negame-surface);
+            border-radius: var(--negame-radius-xl);
+            box-shadow: 0 26px 70px rgba(0, 0, 0, 0.78);
+            backdrop-filter: blur(26px);
+            -webkit-backdrop-filter: blur(26px);
+            border: 1px solid var(--negame-border-subtle);
+            display: flex;
+            flex-direction: column;
+            gap: 56px;
+            position: relative;
+            z-index: 2;
+            transform: translateY(0);
+            transition: transform 0.6s ease, box-shadow 0.6s ease, border-color 0.6s ease, background 0.6s ease;
+        }
+
+        .container:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 36px 100px rgba(0, 0, 0, 0.9);
+            border-color: rgba(255, 255, 255, 0.22);
+            background: radial-gradient(circle at top, rgba(255, 255, 255, 0.12), transparent 70%),
+                        rgba(9, 9, 18, 0.95);
+        }
+
+        .hero {
+            width: 100%;
+        }
+
+        .hero-grid {
+            display: grid;
+            grid-template-columns: minmax(0, 1.6fr) minmax(0, 1.1fr);
+            gap: 32px;
+            align-items: center;
+        }
+
+        .hero-main {
+            text-align: left;
+        }
+
+        .logo {
+            width: 220px;
+            margin-bottom: 18px;
+            border-radius: 28px;
+            box-shadow: 0 18px 46px rgba(0, 0, 0, 0.8);
+        }
+
+        .hero-chip {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 6px 14px;
+            border-radius: 999px;
+            font-size: 0.85rem;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            background: radial-gradient(circle at 10% 0%, rgba(0, 122, 255, 0.2), transparent 70%);
+            border: 1px solid rgba(255, 255, 255, 0.18);
+            color: rgba(255, 255, 255, 0.9);
+            margin-bottom: 16px;
+        }
+
+        h1 {
+            font-size: 3.6rem;
+            margin: 0 0 16px;
+            font-weight: 800;
+            background: linear-gradient(120deg, #ffffff, #d0d0ff, #5ac8fa);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero-lead {
+            font-size: 1.25rem;
+            margin: 0 0 28px;
+            line-height: 1.9;
+            opacity: 0.95;
+            max-width: 620px;
+        }
+
+        p {
+            font-size: 1.05rem;
+            line-height: 1.8;
+            opacity: 0.96;
+        }
+
+        .hero-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 14px;
+            margin-bottom: 18px;
+        }
+
+        .download-btn, .discord-btn {
+            display: inline-flex;
+            justify-content: center;
+            align-items: center;
+            padding: 16px 32px;
+            font-size: 1.05rem;
+            font-weight: 700;
+            color: white;
+            border: none;
+            border-radius: 999px;
+            cursor: pointer;
+            text-decoration: none;
+            box-shadow: 0 12px 35px rgba(0, 0, 0, 0.6);
+            transition: transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease;
+            min-width: 0;
+            white-space: nowrap;
+        }
+
+        .download-btn {
+            background: linear-gradient(135deg, var(--negame-blue), var(--negame-blue-soft));
+        }
+
+        .download-btn:hover {
+            transform: translateY(-3px) scale(1.02);
+            box-shadow: 0 18px 40px rgba(0, 122, 255, 0.65);
+            filter: saturate(1.06);
+        }
+
+        .discord-btn {
+            background: linear-gradient(135deg, var(--negame-purple), #7289DA);
+        }
+
+        .discord-btn:hover {
+            transform: translateY(-3px) scale(1.02);
+            box-shadow: 0 18px 40px rgba(88, 101, 242, 0.65);
+            filter: saturate(1.06);
+        }
+
+        .hero-meta {
+            font-size: 0.95rem;
+            opacity: 0.8;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .hero-meta span::before {
+            content: "• ";
+            opacity: 0.6;
+        }
+
+        .hero-meta span:first-child::before {
+            content: "";
+        }
+
+        .hero-highlight {
+            background: radial-gradient(circle at top left, rgba(255, 255, 255, 0.05), transparent 70%),
+                        rgba(9, 9, 18, 0.9);
+            border-radius: 28px;
+            border: 1px solid rgba(255, 255, 255, 0.16);
+            padding: 24px 24px 22px;
+            text-align: left;
+            box-shadow: 0 16px 46px rgba(0, 0, 0, 0.75);
+        }
+
+        .highlight-title {
+            font-size: 1.2rem;
+            margin: 0 0 10px;
+            font-weight: 700;
+        }
+
+        .highlight-eyebrow {
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 0.12em;
+            opacity: 0.7;
+        }
+
+        .highlight-list {
+            margin: 18px 0 14px;
+            padding-left: 18px;
+            font-size: 0.95rem;
+            line-height: 1.7;
+            opacity: 0.9;
+        }
+
+        .highlight-note {
+            font-size: 0.85rem;
+            opacity: 0.7;
+        }
+
+        .section-title {
+            font-size: 1.6rem;
+            font-weight: 700;
+            margin: 0 0 18px;
+            text-align: left;
+        }
+
+        .section-kicker {
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 0.18em;
+            opacity: 0.8;
+            margin-bottom: 6px;
+            text-align: left;
+        }
+
+        .feature-grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 18px;
+            margin-top: 20px;
+        }
+
+        .feature-card {
+            background: rgba(9, 9, 18, 0.85);
+            border-radius: 22px;
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            padding: 18px 18px 16px;
+            text-align: left;
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.7);
+        }
+
+        .feature-label {
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 0.11em;
+            opacity: 0.75;
+            margin-bottom: 8px;
+        }
+
+        .feature-title {
+            font-size: 1.1rem;
+            font-weight: 600;
+            margin-bottom: 6px;
+        }
+
+        .feature-text {
+            font-size: 0.95rem;
+            opacity: 0.9;
+        }
+
+        .credits-section, .newyear-section {
+            width: 100%;
+            max-width: 800px;
+            margin-top: 60px;
+        }
+
+        .credits-title {
+            font-size: 3.2rem;
+            font-weight: 700;
+            margin-bottom: 20px;
+        }
+
+        .credits-thanks {
+            font-size: 1.2rem;
+            opacity: 0.8;
+            margin-bottom: 50px;
+        }
+
+        .contributors-card {
+            background: rgba(40, 40, 50, 0.6);
+            border-radius: 28px;
+            padding: 30px;
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
+        }
+
+        .contributors-header {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 1.3rem;
+            margin-bottom: 20px;
+            font-weight: 700;
+        }
+
+        .contributors-row {
+            display: grid;
+            grid-template-columns: 72px 1fr 1fr 120px;
+            gap: 12px;
+            align-items: center;
+            padding: 16px 0;
+            border-bottom: 1px solid rgba(255,255,255,0.08);
+        }
+
+        .contributors-row:hover {
+            background: rgba(255,255,255,0.05);
+            border-radius: 16px;
+        }
+
+        .avatar-lg {
+            width: 64px;
+            height: 64px;
+            border-radius: 50%;
+            object-fit: cover;
+        }
+
+        .name {
+            font-weight: bold;
+            font-size: 1.2rem;
+        }
+
+        .role {
+            opacity: 0.9;
+            font-size: 1.1rem;
+        }
+
+        .visit-link {
+            color: #5ac8fa;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .visit-link:hover {
+            text-decoration: underline;
+        }
+
+        footer {
+            margin-top: 40px;
+            font-size: 0.95rem;
+            opacity: 0.65;
+            text-align: center;
+        }
+
+        @media (max-width: 900px) {
+            .hero-grid {
+                grid-template-columns: minmax(0, 1fr);
+            }
+
+            .hero-highlight {
+                order: -1;
+            }
+
+            .hero-main {
+                text-align: center;
+            }
+
+            .hero-main .hero-actions,
+            .hero-main .hero-meta {
+                justify-content: center;
+            }
+
+            .section-title,
+            .section-kicker {
+                text-align: center;
+            }
+        }
+
+        @media (max-width: 768px) {
+            h1 { font-size: 2.6rem; }
+            p { font-size: 0.98rem; }
+            .container { padding: 26px 18px 32px; margin: 120px 16px 40px; }
+            .logo { width: 170px; }
+
+            .hero-actions {
+                flex-direction: column;
+                align-items: stretch;
+            }
+
+            .download-btn, .discord-btn {
+                width: 100%;
+                justify-content: center;
+            }
+
+            .feature-grid {
+                grid-template-columns: minmax(0, 1fr);
+            }
+
+            .contributors-row { grid-template-columns: 60px 1fr 1fr; }
+            .visit-link { grid-column: 1 / -1; margin-top: 10px; }
+
+            .float-orb {
+                opacity: 0.18;
+                filter: blur(5px);
+            }
+
+            .float-line,
+            .float-pill,
+            .float-dot {
+                opacity: 0.18;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Floating decorative elements behind the main card -->
+    <div class="floating-decoration" aria-hidden="true">
+        <div class="float-orb orb-1"></div>
+        <div class="float-orb orb-2"></div>
+        <div class="float-orb orb-3"></div>
+        <div class="float-orb orb-4"></div>
+        <div class="float-orb orb-5"></div>
+
+        <div class="float-line line-1"></div>
+        <div class="float-line line-2"></div>
+
+        <div class="float-pill pill-1"></div>
+        <div class="float-pill pill-2"></div>
+
+        <div class="float-dot dot-1"></div>
+        <div class="float-dot dot-2"></div>
+        <div class="float-dot dot-3"></div>
+        <div class="float-dot dot-4"></div>
+        <div class="float-dot dot-5"></div>
+        <div class="float-dot dot-6"></div>
+    </div>
+
+    <div class="announcement" id="announcement">
+        <strong>📢Official Negame Team Website:</strong><br>
+        Welcome! This is the authentic site.<br>
+        Please read the rules carefully.<br><br>
+        Thank you for joining 💜 
+        <button class="close-btn" onclick="document.getElementById('announcement').style.display='none';">×</button>
+    </div>
+
+    <main class="container" id="home">
+        <section class="hero" aria-labelledby="heroTitle">
+            <div class="hero-grid">
+                <div class="hero-main">
+                    <span class="hero-chip">Official Negame Team Community</span>
+                    <img src="Negame Official logo.New Year.2026.jpg" alt="Negame Team Logo" class="logo">
+
+                    <h1 id="heroTitle">Negame Team</h1>
+                    <p class="hero-lead">
+                        Welcome to the official home of Negame Team — a safe, fun and active Discord community where events,
+                        giveaways and real friendships are the focus.
+                    </p>
+
+                    <div class="hero-actions">
+                        <a href="#" class="download-btn" id="downloadLink">
+                            📥 Download Rules File
+                        </a>
+                        <a href="https://discord.gg/fzmdABKSXE" class="discord-btn" target="_blank" rel="noopener">
+                            💬 Join Our Discord Server
+                        </a>
+                    </div>
+
+                    <div class="hero-meta">
+                        <span>Safe & moderated environment</span>
+                        <span>Events, tournaments & giveaways</span>
+                        <span>Friendly & active staff team</span>
+                    </div>
+                </div>
+
+                <aside class="hero-highlight" aria-label="Why the rules matter">
+                    <div class="highlight-eyebrow">Start here</div>
+                    <h2 class="highlight-title">Read the rules, enjoy the server</h2>
+                    <ul class="highlight-list">
+                        <li>Keeps the community safe for everyone.</li>
+                        <li>Helps staff protect you from scammers & spam.</li>
+                        <li>Makes events and giveaways fair and fun.</li>
+                    </ul>
+                    <p class="highlight-note">
+                        It only takes a minute to read the rules file — but it keeps Negame Team amazing for years.
+                    </p>
+                </aside>
+            </div>
+        </section>
+
+        <section class="pill-section" aria-labelledby="communityTitle" id="community">
+            <div class="section-kicker">Why join Negame Team?</div>
+            <h2 class="section-title" id="communityTitle">Built for players who care about community</h2>
+
+            <div class="feature-grid">
+                <article class="feature-card">
+                    <div class="feature-label">Community</div>
+                    <div class="feature-title">Real people, real vibes</div>
+                    <p class="feature-text">
+                        Hang out, talk and play with people who actually care about respect, kindness and having a good time together.
+                    </p>
+                </article>
+                <article class="feature-card">
+                    <div class="feature-label">Events</div>
+                    <div class="feature-title">Giveaways & tournaments</div>
+                    <p class="feature-text">
+                        Expect regular events, surprises and community activities — not just a dead server with pings.
+                    </p>
+                </article>
+                <article class="feature-card">
+                    <div class="feature-label">Staff</div>
+                    <div class="feature-title">Active & responsive team</div>
+                    <p class="feature-text">
+                        A staff team that listens, moderates fairly and keeps Negame Team a safe, drama-free space.
+                    </p>
+                </article>
+            </div>
+        </section>
+
+        <!-- New Year 2026 Section -->
+        <section class="newyear-section" aria-labelledby="newyearTitle">
+            <h2 id="newyearTitle" class="credits-title" style="background: linear-gradient(90deg, #ffd700, #ff6b6b, #4ecdc4); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">
+                🎆 Happy New Year 2026! 🎆
+            </h2>
+            <div class="contributors-card" style="text-align: left; padding: 40px;">
+                <p style="font-size: 1.4rem; line-height: 2; opacity: 0.95;">
+                    Dear Negame Team Family, 🌟<br><br>
+
+                    As the clock strikes midnight and we step into <strong>2026</strong>, I want to take a moment to thank every single one of you for making this community what it is today. From late-night gaming sessions to epic giveaways, hilarious memes, and unbreakable friendships — you've turned Negame Team into more than just a server. You've made it a <strong>home</strong>.<br><br>
+
+                    2025 was incredible: new members joining every day, unforgettable events, creative ideas flowing, and all of us growing together. We laughed, we grinded, we supported each other through wins and losses. And now? We're ready to make <strong>2026 even bigger</strong>.<br><br>
+
+                    This coming year, expect more excitement than ever:<br>
+                    🔥 Bigger events and tournaments<br>
+                    🎁 Exclusive giveaways and rewards<br>
+                    🚀 New features, roles, and surprises<br>
+                    💜 Stronger community bonds and epic memories<br><br>
+
+                    No matter where you are in the world, as the fireworks light up the sky and the new year begins, know that you're part of something special. You're not just a member — you're <strong>Negame Team</strong>.<br><br>
+
+                    Let's enter 2026 with full energy, positive vibes, and unstoppable ambition. Together, there's nothing we can't achieve.<br><br>
+
+                    Thank you for being here. Thank you for believing in this vision.<br>
+                    Here's to an legendary 2026! 🥂✨<br><br>
+
+                    With love and gratitude,<br>
+                    <strong>Negame & The Entire Staff Team</strong> 💜
+                </p>
+            </div>
+        </section>
+
+        <!-- Credits Section -->
+        <section class="credits-section" aria-labelledby="creditsTitle">
+            <h2 id="creditsTitle" class="credits-title">Credits</h2>
+            <p class="credits-thanks">Thank you to everyone who has contributed to making Negame Team possible</p>
+
+            <div class="contributors-card" role="region" aria-label="Contributors">
+                <div class="contributors-header">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M12 12c2.761 0 5-2.239 5-5s-2.239-5-5-5-5 2.239-5 5 2.239 5 5 5z" stroke="rgba(255,255,255,0.9)" stroke-width="1.5"/><path d="M20 21v-1c0-2.761-4.477-5-8-5s-8 2.239-8 5v1" stroke="rgba(255,255,255,0.9)" stroke-width="1.5"/></svg>
+                    <span>Contributors</span>
+                </div>
+
+                <div class="contributors-list">
+                    <div class="contributors-row">
+                        <div><img src="https://cdn.discordapp.com/avatars/1330129168784166992/62db20ae97c318d2c15cbfb8579f12fd.webp?size=240" alt="Negame avatar" class="avatar-lg"></div>
+                        <div class="name">Negame</div>
+                        <div class="role">👑 Owner</div>
+                        <div class="visit-link"><a class="visit-link" href="https://www.youtube.com/@SellRobux" target="_blank">Visit YouTube</a></div>
+                    </div>
+                    <!-- Add more rows here if you have other members -->
+                </div>
+            </div>
+        </section>
+
+        <footer>© <script>document.write(new Date().getFullYear())</script> Negame Team. All rights reserved.</footer>
+    </main>
+
+    <script>
+        const rulesContent = `📢 **Welcome to Negame Team!**  
+Please read and follow these rules to keep our community safe, fun, and respectful for everyone. By staying in the server, you agree to follow them.
+
+🔴 **Strict Rules (Instant Ban)**  
+❌ No pornographic, NSFW, or adult content/posts/links.  
+❌ No advertising (servers, products, services, etc.).  
+❌ No trading, selling, or exchanging accounts/items within the server.  
+❌ No inviting or sharing links to other Discord servers.
+
+🟠 **Serious Rules (Mute or Higher)**  
+😠 No insults, harassment, toxicity, or bad treatment towards members/staff.  
+💬 No spamming (repeated messages, caps, emojis, etc.).
+
+🟡 **Light Rules (Warn First)**  
+🏷️ No unnecessary tagging of staff (especially <@1330129168784166992>).
+
+⚖️ **Punishments**  
+- Warnings, mutes, kicks, or bans are decided by the staff based on the situation and severity.  
+- Repeated offenses will lead to stronger punishments.  
+- Staff decisions are final — respect them!
+
+Thank you for helping make Negame Team an awesome place! 🚀  
+If you have questions, ask a staff member politely.`;
+
+        document.getElementById('downloadLink').addEventListener('click', function(e) {
+            e.preventDefault();
+            const blob = new Blob([rulesContent], { type: 'text/plain' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = 'Negame Team.Rules!.READ.txt';
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+        });
+
+        setTimeout(() => {
+            const banner = document.getElementById('announcement');
+            if (banner && banner.style.display !== 'none') {
+                banner.style.transition = 'all 1s ease-out';
+                banner.style.opacity = '0';
+                banner.style.transform = 'translateY(-100%)';
+                setTimeout(() => { banner.style.display = 'none'; }, 1000);
+            }
+        }, 60000);
+    </script>
+</body>
+</html>
